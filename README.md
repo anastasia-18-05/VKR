@@ -1,12 +1,12 @@
 # FINN: оценка и хеджирование опционов (GBM, Merton, delta–gamma)
 
-Проект ВКР по нейронным сетям с финансовыми ограничениями (FINN) для оценки европейских call-опционов и расчёта греков ($\Delta$, $\Gamma$) в трёх постановках:
+Проект ВКР по нейронным сетям с финансовыми ограничениями (FINN) для оценки европейских call-опционов и расчета греков ($\Delta$, $\Gamma$) в трех постановках:
 
 1. **GBM (delta-хеджирование)** — [ipynb/01_finn_gbm.ipynb](ipynb/01_finn_gbm.ipynb), эталон Black–Scholes–Merton (BSM).
 2. **Merton (delta-хеджирование)** — [ipynb/02_finn_merton.ipynb](ipynb/02_finn_merton.ipynb), модель со скачками, эталон Merton.
 3. **Merton (delta–gamma-хеджирование)** — [ipynb/03_finn_merton_gamma.ipynb](ipynb/03_finn_merton_gamma.ipynb), модель со скачками и хеджирующим опционом, эталон Merton.
 
-Во всех трёх экспериментах используется риск-нейтральная мера ($\mu = r = 0$), лучший чекпоинт `best_model.pt` выбирается автоматически по минимуму validation loss, а итоговые метрики усредняются по 10 seed (`42..51`) и уровням волатильности $\sigma \in \{0.125, 0.15, 0.175\}$.
+Во всех трех экспериментах используется риск-нейтральная мера ($\mu = r = 0$), лучший чекпоинт `best_model.pt` выбирается автоматически по минимуму validation loss, а итоговые метрики усредняются по 10 seed (`42..51`) и уровням волатильности $\sigma \in \{0.125, 0.15, 0.175\}$.
 
 ---
 
@@ -34,11 +34,11 @@
 | `PY/finn_common.py` | Архитектура сети `FINN`, `BaseConfig`, цикл обучения, loss delta-хеджирования, выборки, метрики (`RMAD`, `RMSE_relative`, `NMAD`, `MAD`, `MSE`), I/O и графики loss |
 | `PY/finn_merton.py` | Общая динамика Мертона: `MertonConfig`, калибровка `diffusion_sigma`, переходы с коротким шагом $h = \min(dt, \tau)$ (винеровский и пуассоновский мосты) |
 | `PY/finn_runner.py` | Идентификация серии, снимок исходников `training_source.json`, очередь изолированных `spawn`-процессов и продолжение серии |
-| `PY/finn_evaluation.py` | Оценка `best_model.pt`, расчёт метрик по срокам до экспирации и графики отдельного запуска |
-| `PY/finn_reports.py` | Подготовка `study.json`, усреднение метрик по seed (с выборочным `std`, `ddof=1`), сводные графики и таблицы сравнения со статьёй |
+| `PY/finn_evaluation.py` | Оценка `best_model.pt`, расчет метрик по срокам до экспирации и графики отдельного запуска |
+| `PY/finn_reports.py` | Подготовка `study.json`, усреднение метрик по seed (с выборочным `std`, `ddof=1`), сводные графики и таблицы сравнения со статьей |
 | `PY/paper_benchmarks.json` | Эталонные метрики статьи (сводные и поячеечные Table 1 / Table 9 для `01_finn_gbm.ipynb`) |
 
-> Для запуска обучения на ВМ требуется вся папка `PY/` — команда `sync` передаёт все модули и проверяет их SHA-256.
+> Для запуска обучения на ВМ требуется вся папка `PY/` — команда `sync` передает все модули и проверяет их SHA-256.
 
 ### Статьи и локальные тесты
 
@@ -50,9 +50,9 @@
 
 ---
 
-## Окружение и работа с удалённой ВМ
+## Окружение и работа с удаленной ВМ
 
-Обучение и численные вычисления моделей выполняются на удалённой GPU-ВМ в Yandex Cloud (локально на CPU модели не обучаются).
+Обучение и численные вычисления моделей выполняются на удаленной GPU-ВМ в Yandex Cloud (локально на CPU модели не обучаются).
 
 ### Параметры ВМ и Python-окружения
 
@@ -61,9 +61,9 @@
 - **Виртуальное окружение**: `/home/yc-user/.venvs/vkr` (Python: `/home/yc-user/.venvs/vkr/bin/python`).
 - **Зависимости** (`requirements.txt` и `setup_vm.sh`):
   - `torch==2.11.0` (сборка CUDA 12.6, индекс `cu126`)
-  - `numpy==2.2.6`, `scipy==1.15.3`, `matplotlib==3.10.8`, `tensorboard`, `plotly`, `nbformat`, `ipywidgets`
+  - `numpy==2.2.6`, `scipy==1.15.3`, `matplotlib==3.10.8`, `tensorboard`, `plotly`, `nbformat`
   - `ipykernel` (устанавливается автоматически при подключении ядра)
-- **Удалённое ядро Jupyter**: `vkr-t4` (`Python (VKR, Yandex T4)`), настроено с `PYTHONPATH=/content/VKR/PY` и стартовой директорией `/content/VKR`.
+- **Удаленное ядро Jupyter**: `vkr-t4` (`Python (VKR, Yandex T4)`), настроено с `PYTHONPATH=/content/VKR/PY` и стартовой директорией `/content/VKR`.
 - **SSH-туннели**: Jupyter — `127.0.0.1:8888`, TensorBoard — `127.0.0.1:6006`.
 - **Локальные зависимости для управления ВМ**: `python3`, `ssh`, `rsync`, Yandex Cloud CLI (`~/yandex-cloud/bin/yc`) и SSH-ключ (`~/.ssh/id_ed25519_yc_cv`).
 
@@ -74,9 +74,9 @@
 | `setup_vm.sh` | Создание `~/.venvs/vkr`, установка PyTorch (CUDA 12.6) и пакетов из `requirements.txt`, проверка окружения |
 | `requirements.txt` | Зафиксированные версии Python-пакетов для ВМ |
 | `vm.py` | Основной CLI управления ВМ: запуск/остановка, обновление IP в security group, SSH-туннели, `sync`, `run`, `progress`, `download` с проверкой SHA-256 |
-| `vm_job.py` | Обёртка фонового запуска `.py`-скриптов на ВМ с сохранением статуса и кода возврата |
-| `vkr.command` | Интерактивное меню (двойной щелчок на macOS) и CLI-обёртка над `vm.py` |
-| `vscode_kernel/` | Исходники расширения VS Code (`package.json`, `extension.js`) для автоматического выбора удалённого ядра `vkr-t4` при запуске `vm.py notebook` |
+| `vm_job.py` | Обертка фонового запуска `.py`-скриптов на ВМ с сохранением статуса и кода возврата |
+| `vkr.command` | Интерактивное меню (двойной щелчок на macOS) и CLI-обертка над `vm.py` |
+| `vscode_kernel/` | Исходники расширения VS Code (`package.json`, `extension.js`) для автоматического выбора удаленного ядра `vkr-t4` при запуске `vm.py notebook` |
 
 ### Основные команды
 
@@ -87,18 +87,18 @@
 ./vkr.command notebook   # Подключить ВМ и выбрать ядро vkr-t4 в VS Code через расширение vscode_kernel
 ./vkr.command setup      # Установить или обновить виртуальное окружение ~/.venvs/vkr по setup_vm.sh
 ./vkr.command sync       # Передать PY/*.py, рабочие ноутбуки и скрипты ВМ с проверкой SHA-256
-./vkr.command download   # Скачать завершённые серии в outputs/ с проверкой SHA-256 и копией в archive/
-./vkr.command status     # Проверить статус ВМ без её запуска
+./vkr.command download   # Скачать завершенные серии в outputs/ с проверкой SHA-256 и копией в archive/
+./vkr.command status     # Проверить статус ВМ без ее запуска
 ./vkr.command progress   # Показать прогресс обучения и активные процессы на ВМ
 ./vkr.command stop       # Остановить ВМ и закрыть управляющий SSH-сокет
 ```
 
 Подключение к ядру в VS Code вручную (после `./vkr.command url`):
-**Select Kernel → Select Another Kernel → Existing Jupyter Server** → вставить скопированный URL → выбрать **Python (VKR, Yandex T4)**. После правки `.py` или `.ipynb` выполните `./vkr.command sync`, перезапустите удалённое ядро и запустите ноутбук сверху вниз.
+**Select Kernel → Select Another Kernel → Existing Jupyter Server** → вставить скопированный URL → выбрать **Python (VKR, Yandex T4)**. После правки `.py` или `.ipynb` выполните `./vkr.command sync`, перезапустите удаленное ядро и запустите ноутбук сверху вниз.
 
 ### Фоновый запуск обучения скриптами
 
-Для запуска отдельного скрипта требуется папка серии с `study.json` (создаётся ноутбуком или передаётся через `upload`):
+Для запуска отдельного скрипта требуется папка серии с `study.json` (создается ноутбуком или передается через `upload`):
 
 ```bash
 ./vkr.command upload outputs/<ИМЯ_СЕРИИ>
@@ -108,7 +108,7 @@
 ./vkr.command logs <ID_ЗАДАНИЯ> --follow
 ```
 
-Для остальных экспериментов используются `PY/02_finn_merton_train.py` (`--workers 10`) и `PY/03_finn_merton_gamma_train.py` (`--workers 6`). Команда `run` сохраняет снимок исходников и выполняет задачу в фоне; отключение от логов её не прерывает.
+Для остальных экспериментов используются `PY/02_finn_merton_train.py` (`--workers 10`) и `PY/03_finn_merton_gamma_train.py` (`--workers 6`). Команда `run` сохраняет снимок исходников и выполняет задачу в фоне; отключение от логов ее не прерывает.
 
 ---
 

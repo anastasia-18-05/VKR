@@ -1,0 +1,15 @@
+# Local VM state and experiment artifacts
+.vm_notebook/
+outputs/
+archive/
+downloads_from_vm/
+
+# Local agent instructions
+AGENTS.md
+
+# OS, Python and Jupyter
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/

@@ -1,0 +1,12 @@
+{
+  "name": "vkr-cloud-kernel",
+  "displayName": "VKR Cloud Kernel",
+  "description": "Select the project's remote Jupyter kernel in the existing VS Code workspace.",
+  "version": "0.1.0",
+  "publisher": "vkr-local",
+  "engines": {"vscode": "^1.90.0"},
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "extensionDependencies": ["ms-toolsai.jupyter"],
+  "extensionKind": ["ui"]
+}

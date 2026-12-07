@@ -215,6 +215,7 @@ def sync_sources(ip):
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     transport = shlex.join(ssh_options())
     sources = [*sorted((ROOT / 'PY').glob('*.py')),
+               *sorted((ROOT / 'PY').glob('*.json')),
                *sorted((ROOT / 'ipynb').glob('0[123]_finn*.ipynb'))]
     for folder in ('PY', 'ipynb'):
         subprocess.run(['rsync', '-azc', '--backup',

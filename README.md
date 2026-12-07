@@ -36,6 +36,7 @@
 | `PY/finn_runner.py` | Идентификация серии, снимок исходников `training_source.json`, очередь изолированных `spawn`-процессов и продолжение серии |
 | `PY/finn_evaluation.py` | Оценка `best_model.pt`, расчёт метрик по срокам до экспирации и графики отдельного запуска |
 | `PY/finn_reports.py` | Подготовка `study.json`, усреднение метрик по seed (с выборочным `std`, `ddof=1`), сводные графики и таблицы сравнения со статьёй |
+| `PY/paper_benchmarks.json` | Эталонные метрики статьи (сводные и поячеечные Table 1 / Table 9 для `01_finn_gbm.ipynb`) |
 
 > Для запуска обучения на ВМ требуется вся папка `PY/` — команда `sync` передаёт все модули и проверяет их SHA-256.
 
@@ -60,7 +61,7 @@
 - **Виртуальное окружение**: `/home/yc-user/.venvs/vkr` (Python: `/home/yc-user/.venvs/vkr/bin/python`).
 - **Зависимости** (`requirements.txt` и `setup_vm.sh`):
   - `torch==2.11.0` (сборка CUDA 12.6, индекс `cu126`)
-  - `numpy==2.2.6`, `scipy==1.15.3`, `matplotlib==3.10.8`, `tensorboard`
+  - `numpy==2.2.6`, `scipy==1.15.3`, `matplotlib==3.10.8`, `tensorboard`, `plotly`, `nbformat`, `ipywidgets`
   - `ipykernel` (устанавливается автоматически при подключении ядра)
 - **Удалённое ядро Jupyter**: `vkr-t4` (`Python (VKR, Yandex T4)`), настроено с `PYTHONPATH=/content/VKR/PY` и стартовой директорией `/content/VKR`.
 - **SSH-туннели**: Jupyter — `127.0.0.1:8888`, TensorBoard — `127.0.0.1:6006`.

@@ -157,7 +157,7 @@ class SourceSyncTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.local = Path(temporary.name) / 'local'
         self.remote = Path(temporary.name) / 'remote'
-        self.files = ['PY/finn_common.py', 'PY/01_finn_gbm_train.py',
+        self.files = ['PY/finn_common.py', 'PY/01_finn_gbm_train.py', 'PY/paper_benchmarks.json',
                       'ipynb/01_finn_gbm.ipynb', 'ipynb/02_finn_merton.ipynb',
                       'ipynb/03_finn_merton_gamma.ipynb',
                       'requirements.txt', 'setup_vm.sh', 'vm_job.py']

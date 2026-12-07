@@ -21,7 +21,6 @@
 | `ipynb/01_finn_gbm.ipynb` | Эксперимент GBM: delta-хеджирование, сравнение с BSM и Table 9 статьи |
 | `ipynb/02_finn_merton.ipynb` | Эксперимент Merton: delta-хеджирование при скачках по сетке интенсивностей $\lambda$ |
 | `ipynb/03_finn_merton_gamma.ipynb` | Эксперимент Merton: delta–gamma-хеджирование с дополнительным опционом |
-| `ipynb/вс код.code-workspace` | Настройка рабочего пространства VS Code |
 
 ### Исполняемый код моделей (`PY/`)
 

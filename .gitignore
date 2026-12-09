@@ -3,6 +3,7 @@
 outputs/
 archive/
 downloads_from_vm/
+ipynb/*_interactive.ipynb
 
 # Local agent instructions
 AGENTS.md

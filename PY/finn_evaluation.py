@@ -50,13 +50,18 @@ def draw_prediction_plots(backend, directory: Path, cfg: BaseConfig, ss: np.ndar
         for values, color, legend in ((predictions, "red", label), (truth, "green", reference_label)):
             ax.plot_wireframe(ss, kk, values[i, :ss.size].reshape(ss.shape), color=color,
                               rstride=1, cstride=1, linewidth=0.5, label=legend)
-        ax.set(xlabel="S", ylabel="K", zlabel=zlabels[i], title=quantity)
+        ax.set(zlabel=zlabels[i], title=quantity)
+        ax.set_xlabel("S", fontweight="bold")
+        ax.set_ylabel("K", fontweight="bold")
         ax.view_init(elev=30, azim=-135)
         ax.legend(loc="upper right", fontsize=8)
         ax = fig.add_subplot(2, n, i + n + 1, projection="3d")
         ax.plot_surface(ss, kk, errors[i, :ss.size].reshape(ss.shape), cmap="coolwarm")
-        ax.set(xlabel="S", ylabel="K", zlabel=f"{reference_label} - FINN",
-               title=f"{quantity} error ({reference_label} - FINN)")
+        ax.set(title=f"{quantity} error ({reference_label} - FINN)")
+        ax.zaxis.set_rotate_label(False)
+        ax.set_zlabel(f"{reference_label} - FINN", rotation=90)
+        ax.set_xlabel("S", fontweight="bold")
+        ax.set_ylabel("K", fontweight="bold")
         ax.view_init(elev=30, azim=-135)
     fig.suptitle(f"{label}; {backend.KIND}, sigma={cfg.sigma}, tau={cfg.surface_tau}")
     fig.tight_layout()

@@ -18,8 +18,10 @@
 
 | Файл | Назначение |
 |---|---|
+| `ipynb/00_finn_gbm_grid_search.ipynb` | Подбор гиперпараметров FINN (BSM GBM): валидационный протокол, `(batch_size, steps_per_epoch)`, `lr_final_ratio`, объём пула `train_paths` и `patience` |
 | `ipynb/01_finn_gbm.ipynb` | Эксперимент GBM: delta-хеджирование, сравнение с BSM и Table 9 статьи |
 | `ipynb/02_finn_merton.ipynb` | Эксперимент Merton: delta-хеджирование при скачках по сетке интенсивностей $\lambda$ |
+| `ipynb/02_finn_merton_loss.ipynb` | Сравнение модификаций функции потерь FINN в модели Мертона ($\sigma = 0.150$, $\lambda = 0.1$): 4 односетевых и 2 двухсетевых варианта, точность $C/\Delta/\Gamma$, динамическое хеджирование (`P&L`), диагностика сходимости и градиентов на `val_sel` |
 | `ipynb/03_finn_merton_gamma.ipynb` | Эксперимент Merton: delta–gamma-хеджирование с дополнительным опционом |
 
 ### Исполняемый код моделей (`PY/`)

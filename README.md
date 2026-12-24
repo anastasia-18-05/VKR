@@ -1,10 +1,8 @@
-# FINN: оценка и хеджирование опционов (GBM, Merton, delta–gamma)
+# FINN
 
-Проект ВКР по нейронным сетям с финансовыми ограничениями (FINN) для оценки европейских call-опционов и расчета греков ($\Delta$, $\Gamma$) в трех постановках:
-
-1. **GBM (delta-хеджирование)** — [ipynb/01_finn_gbm.ipynb](ipynb/01_finn_gbm.ipynb), эталон Black–Scholes–Merton (BSM).
-2. **Merton (delta-хеджирование)** — [ipynb/02_finn_merton.ipynb](ipynb/02_finn_merton.ipynb), модель со скачками, эталон Merton.
-3. **Merton (delta–gamma-хеджирование)** — [ipynb/03_finn_merton_gamma.ipynb](ipynb/03_finn_merton_gamma.ipynb), модель со скачками и хеджирующим опционом, эталон Merton.
+1. **Воспроизведение базового эксперимента FINN** — [ipynb/01_finn_gbm.ipynb](ipynb/01_finn_gbm.ipynb), эталон Black–Scholes–Merton (BSM).
+2. **Исходная FINN + скачки (дельта-хеджирование)** — [ipynb/02_finn_merton.ipynb](ipynb/02_finn_merton.ipynb), модель со скачками, эталон Merton.
+3. **Исходная FINN + скачки (дельта-гамма-хеджирование)** — [ipynb/03_finn_merton_gamma.ipynb](ipynb/03_finn_merton_gamma.ipynb), модель со скачками и хеджирующим опционом, эталон Merton.
 
 Во всех трех экспериментах используется риск-нейтральная мера ($\mu = r = 0$), лучший чекпоинт `best_model.pt` выбирается автоматически по минимуму validation loss, а итоговые метрики усредняются по 10 seed (`42..51`) и уровням волатильности $\sigma \in \{0.125, 0.15, 0.175\}$.
 

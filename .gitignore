@@ -5,9 +5,6 @@ archive/
 downloads_from_vm/
 ipynb/*_interactive.ipynb
 
-# Local agent instructions
-AGENTS.md
-
 # OS, Python and Jupyter
 .DS_Store
 __pycache__/
